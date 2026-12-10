@@ -105,6 +105,18 @@ void UltimateVocalProcessor::setStateInformation (const void* data, int sizeInBy
             presets.setCurrentName (tree.getProperty ("presetName", "Uzi Melodic").toString());
             presets.setCurrentFactoryIndex ((int) tree.getProperty ("presetIndex", 0));
             apvts.replaceState (tree);
+
+            // Switches keep the raw value a host sent them (e.g. 0.6 = "on"). If the
+            // restored state equals the switch's current on/off position nothing
+            // re-writes it, and the host would read back 0.6 instead of 1.0: snap
+            // every parameter to its exact legal value after a restore.
+            for (auto* p : getParameters())
+                if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (p))
+                {
+                    const float v = rp->getValue();
+                    const float exact = rp->convertTo0to1 (rp->convertFrom0to1 (v));
+                    if (std::abs (v - exact) > 1.0e-6f) rp->setValueNotifyingHost (exact);
+                }
         }
 }
 

@@ -102,7 +102,8 @@ static size_t onset (const std::vector<float>& x, size_t from, float thr)
 struct FakePlayHead final : juce::AudioPlayHead
 {
     double bpm = 140.0;
-    juce::Optional<PositionInfo> getPosition() const override { PositionInfo p; p.setBpm (bpm); p.setIsPlaying (true); return p; }
+    bool playing = true;
+    juce::Optional<PositionInfo> getPosition() const override { PositionInfo p; p.setBpm (bpm); p.setIsPlaying (playing); return p; }
 };
 
 // ============================================================================
@@ -365,6 +366,27 @@ static void testState (juce::AudioPluginFormatManager& fm, const juce::PluginDes
         }
     }
     CHECK (diffs == 0, "%d parameters randomised, state %d bytes, restored in a new instance: %d differences", n, (int) mb.getSize(), diffs);
+    // pluginval-style: change ONE parameter to a random value, restore the state on
+    // the same instance, the parameter must come back (switches included)
+    {
+        h.playHead.playing = false;                 // transport stopped, like pluginval / editing a project
+        h.render (voice (300.0), 0.05);
+        juce::MemoryBlock snap; h.proc.getStateInformation (snap);
+        int bad = 0;
+        for (int i = 0; i < n; ++i)
+        {
+            const float original = ps[i]->getValue();
+            ps[i]->setValue (rng.nextFloat());
+            h.proc.setStateInformation (snap.getData(), (int) snap.getSize());
+            if (std::abs (ps[i]->getValue() - original) > 0.1f)
+            {
+                ++bad;
+                out ("     not restored: " + ps[i]->getName (40) + " " + juce::String (ps[i]->getValue()) + " instead of " + juce::String (original) + "\n");
+            }
+        }
+        CHECK (bad == 0, "each of the %d parameters changed then restored on the same instance: %d not restored", n, bad);
+        h.playHead.playing = true;
+    }
     // the restored instance must also SOUND the same
     Host h2 (*fresh);
     h.restart(); h2.restart();     // both start playback from the beginning, as after reopening a project
