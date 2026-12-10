@@ -1,0 +1,157 @@
+# =============================================================================
+#  ULTIMATE VOCAL - build + verify the Windows 64-bit VST3 on a real Windows PC
+#
+#  1. compiles the VST3 (+ standalone) with Visual Studio (Release, x64)
+#  2. runs the DSP test suites
+#  3. loads the COMPILED .vst3 on Windows and checks every effect, the Uzi
+#     presets, parameter saving, Studio / Live latency, editor, CPU
+#  4. validates it with pluginval (Tracktion), strictness 10
+#  5. packages a ready-to-install ZIP and publishes it:
+#       - as a workflow artifact
+#       - on the branch "windows-build" (file UltimateVocal-Windows-x64.zip)
+# =============================================================================
+name: Windows VST3 - build & verify
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare report folder
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force report | Out-Null
+
+      - name: Configure (Visual Studio, x64, downloads JUCE 8)
+        id: configure
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          cmake -S . -B build -A x64 -DUV_BUILD_TESTS=ON -DUV_BUILD_HOST_TEST=ON 2>&1 | Tee-Object report\configure.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Build Release (VST3, standalone, tests)
+        id: build
+        if: steps.configure.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          cmake --build build --config Release --parallel --target UltimateVocal_VST3 UltimateVocal_Standalone uv_dsp_tests uv_samplerate_tests uv_host_test 2>&1 | Tee-Object report\build.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: DSP tests
+        id: dsp
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          & build\Release\uv_dsp_tests.exe 2>&1 | Tee-Object report\dsp_tests.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Sample-rate tests (44.1 to 192 kHz, Studio + Live)
+        id: rates
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          & build\Release\uv_samplerate_tests.exe 2>&1 | Tee-Object report\samplerate_tests.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Verify the compiled VST3 on Windows
+        id: host
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          & "build\uv_host_test_artefacts\Release\uv_host_test.exe" report "build\UltimateVocal_artefacts\Release\VST3\Ultimate Vocal.vst3" 2>&1 | Tee-Object report\host_test_console.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: pluginval (strictness 10)
+        id: pluginval
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pluginval -Force
+          & pluginval\pluginval.exe --strictness-level 10 --timeout-ms 1200000 --validate "build\UltimateVocal_artefacts\Release\VST3\Ultimate Vocal.vst3" 2>&1 | Tee-Object report\pluginval.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Package ZIP
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $o = @{
+            configure = "${{ steps.configure.outcome }}"; build = "${{ steps.build.outcome }}"; dsp_tests = "${{ steps.dsp.outcome }}";
+            samplerate_tests = "${{ steps.rates.outcome }}"; windows_vst3_verification = "${{ steps.host.outcome }}"; pluginval = "${{ steps.pluginval.outcome }}"
+          }
+          $status = ($o.GetEnumerator() | Sort-Object Name | ForEach-Object { "{0,-28} {1}" -f $_.Name, $_.Value }) -join "`r`n"
+          $all = ($o.Values | Where-Object { $_ -ne "success" }).Count -eq 0
+          $head = if ($all) { "ALL CHECKS PASSED" } else { "SOME CHECKS FAILED" }
+          "$head`r`nrun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}`r`ncommit: ${{ github.sha }}`r`n`r`n$status" | Out-File -Encoding utf8 report\STATUS.txt
+
+          $pkg = "UltimateVocal-Windows-x64"
+          New-Item -ItemType Directory -Force $pkg | Out-Null
+          $vst3 = "build\UltimateVocal_artefacts\Release\VST3\Ultimate Vocal.vst3"
+          if (Test-Path $vst3) { Copy-Item -Recurse $vst3 "$pkg\" }
+          $exe = "build\UltimateVocal_artefacts\Release\Standalone\Ultimate Vocal.exe"
+          if (Test-Path $exe) { Copy-Item $exe "$pkg\" }
+          Copy-Item -Recurse Presets "$pkg\Presets"
+          Copy-Item install_reaper.bat "$pkg\"
+          Copy-Item docs\GUIDE_INSTALLATION_REAPER.md "$pkg\"
+          New-Item -ItemType Directory -Force "$pkg\Rapports de test" | Out-Null
+          Get-ChildItem report -File | Where-Object { $_.Name -notmatch '^(configure|build)\.log$' } | Copy-Item -Destination "$pkg\Rapports de test\"
+          Compress-Archive -Path $pkg -DestinationPath "$pkg.zip" -Force
+          Get-Item "$pkg.zip" | Select-Object Name, Length
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: UltimateVocal-Windows-x64
+          path: |
+            UltimateVocal-Windows-x64.zip
+            report
+
+      - name: Publish to branch windows-build
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir publish
+          cp UltimateVocal-Windows-x64.zip publish/ 2>/dev/null || true
+          cp -r report publish/report
+          cd publish
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b windows-build
+          git add -A
+          git commit -q -m "Windows build ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" windows-build
+
+      - name: Fail if a check failed
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $s = Get-Content report\STATUS.txt -Raw
+          Write-Output $s
+          if ($s -notmatch "ALL CHECKS PASSED") { exit 1 }
