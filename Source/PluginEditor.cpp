@@ -157,7 +157,7 @@ void HeaderBar::paint (juce::Graphics& g)
     const bool liveOn = proc.apvts.getRawParameterValue ("pitch_live")->load() > 0.5f;
     const auto lat = juce::String (proc.getLatencySamples() * 1000.0 / std::max (1.0, fs), 1) + " MS LATENCY";
     drawTracked (g, lat, { 878.0f, 17.0f, 130.0f, 14.0f }, 9.0f, liveOn ? magenta : textFaint, juce::Justification::centredLeft);
-    drawTracked (g, liveOn ? "LIVE - RECORDING" : "STUDIO - AUTO-COMPENSATED", { 878.0f, 31.0f, 140.0f, 14.0f }, 9.0f,
+    drawTracked (g, liveOn ? "LIVE - RECORDING" : "STUDIO - PDC AUTO", { 878.0f, 31.0f, 126.0f, 14.0f }, 9.0f,
                  liveOn ? magenta : textFaint, juce::Justification::centredLeft);
 
     g.setColour (border);
