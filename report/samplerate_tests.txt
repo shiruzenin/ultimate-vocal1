@@ -1,0 +1,36 @@
+  [ OK ] fs  44100  STUDIO  in   103 Hz -> out   98.00 Hz (+0.00 c from scale note)  latency 29.6 ms
+  [ OK ] fs  44100  STUDIO  in   452 Hz -> out  440.02 Hz (+0.08 c from scale note)  latency 29.6 ms
+  [ OK ] fs  44100  STUDIO  in   900 Hz -> out  880.25 Hz (+0.50 c from scale note)  latency 29.6 ms
+  [ OK ] fs  44100  LIVE    in   103 Hz -> out   98.00 Hz (-0.02 c from scale note)  latency 2.5 ms
+  [ OK ] fs  44100  LIVE    in   452 Hz -> out  439.94 Hz (-0.23 c from scale note)  latency 2.5 ms
+  [ OK ] fs  44100  LIVE    in   900 Hz -> out  879.99 Hz (-0.01 c from scale note)  latency 2.5 ms
+  [ OK ] fs  44100  full chain renders (peak 0.39)
+  [ OK ] fs  48000  STUDIO  in   103 Hz -> out   98.00 Hz (+0.00 c from scale note)  latency 29.5 ms
+  [ OK ] fs  48000  STUDIO  in   452 Hz -> out  440.02 Hz (+0.09 c from scale note)  latency 29.5 ms
+  [ OK ] fs  48000  STUDIO  in   900 Hz -> out  880.04 Hz (+0.08 c from scale note)  latency 29.5 ms
+  [ OK ] fs  48000  LIVE    in   103 Hz -> out   98.00 Hz (-0.02 c from scale note)  latency 2.5 ms
+  [ OK ] fs  48000  LIVE    in   452 Hz -> out  439.94 Hz (-0.25 c from scale note)  latency 2.5 ms
+  [ OK ] fs  48000  LIVE    in   900 Hz -> out  879.67 Hz (-0.64 c from scale note)  latency 2.5 ms
+  [ OK ] fs  48000  full chain renders (peak 0.39)
+  [ OK ] fs  88200  STUDIO  in   103 Hz -> out   98.00 Hz (+0.00 c from scale note)  latency 29.4 ms
+  [ OK ] fs  88200  STUDIO  in   452 Hz -> out  440.00 Hz (+0.02 c from scale note)  latency 29.4 ms
+  [ OK ] fs  88200  STUDIO  in   900 Hz -> out  880.04 Hz (+0.08 c from scale note)  latency 29.4 ms
+  [ OK ] fs  88200  LIVE    in   103 Hz -> out   98.00 Hz (-0.02 c from scale note)  latency 2.5 ms
+  [ OK ] fs  88200  LIVE    in   452 Hz -> out  439.92 Hz (-0.31 c from scale note)  latency 2.5 ms
+  [ OK ] fs  88200  LIVE    in   900 Hz -> out  879.85 Hz (-0.30 c from scale note)  latency 2.5 ms
+  [ OK ] fs  88200  full chain renders (peak 0.39)
+  [ OK ] fs  96000  STUDIO  in   103 Hz -> out   98.00 Hz (+0.00 c from scale note)  latency 29.4 ms
+  [ OK ] fs  96000  STUDIO  in   452 Hz -> out  440.01 Hz (+0.03 c from scale note)  latency 29.4 ms
+  [ OK ] fs  96000  STUDIO  in   900 Hz -> out  880.04 Hz (+0.07 c from scale note)  latency 29.4 ms
+  [ OK ] fs  96000  LIVE    in   103 Hz -> out   98.00 Hz (-0.02 c from scale note)  latency 2.5 ms
+  [ OK ] fs  96000  LIVE    in   452 Hz -> out  439.92 Hz (-0.30 c from scale note)  latency 2.5 ms
+  [ OK ] fs  96000  LIVE    in   900 Hz -> out  879.67 Hz (-0.64 c from scale note)  latency 2.5 ms
+  [ OK ] fs  96000  full chain renders (peak 0.39)
+  [ OK ] fs 192000  STUDIO  in   103 Hz -> out   98.00 Hz (-0.00 c from scale note)  latency 29.3 ms
+  [ OK ] fs 192000  STUDIO  in   452 Hz -> out  440.00 Hz (-0.00 c from scale note)  latency 29.3 ms
+  [ OK ] fs 192000  STUDIO  in   900 Hz -> out  880.01 Hz (+0.02 c from scale note)  latency 29.3 ms
+  [ OK ] fs 192000  LIVE    in   103 Hz -> out   98.00 Hz (-0.02 c from scale note)  latency 2.5 ms
+  [ OK ] fs 192000  LIVE    in   452 Hz -> out  439.92 Hz (-0.32 c from scale note)  latency 2.5 ms
+  [ OK ] fs 192000  LIVE    in   900 Hz -> out  879.64 Hz (-0.70 c from scale note)  latency 2.5 ms
+  [ OK ] fs 192000  full chain renders (peak 0.39)
+RESULT: 0 failures

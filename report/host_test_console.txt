@@ -1,0 +1,62 @@
+ULTIMATE VOCAL - Melodic Edition : verification report
+System : Windows 11 | AMD EPYC 9V74 80-Core Processor | 4 cores
+Date   : 10 Dec 2026 10:55:07pm
+Plugin : D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_artefacts\Release\VST3\Ultimate Vocal.vst3
+
+== 0. PROCESSOR SELF-CHECK (in-process) ==
+  [ OK ] 76 automatable parameters, 11 factory presets
+  [ OK ] user preset SAVE / load in C:\Users\runneradmin\Documents\Ultimate Vocal\Presets
+  [ OK ] mono track input -> stereo output supported
+
+== LOADING THE COMPILED VST3 ==
+  [ OK ] 1 plugin found in the bundle: Ultimate Vocal by UV Audio (Fx|Pitch Shift)
+  [ OK ] instance created 
+  [ OK ] 78 parameters visible to the host, 11 programs
+  [ OK ] parameter order and names match the source
+
+== 1. EVERY EFFECT REALLY PROCESSES THE SOUND (compiled VST3) ==
+  [ OK ] PITCH      off: 452.0 Hz -> on: 440.02 Hz (A4 = 440, A minor)
+  [ OK ] EQ         air shelf: +11.8 dB above 12 kHz | low cut: -47.2 dB below 80 Hz
+  [ OK ] COMPRESSOR -6 dBFS sine, threshold -30 dB, 8:1 -> level -21.0 dB
+  [ OK ] DE-ESSER   sibilance -11.9 dB, voice body -0.02 dB
+  [ OK ] SATURATION harmonics: -134.1 dB -> -13.7 dB (THD)
+  [ OK ] DOUBLER    mono voice stereo width (side/mid): -300 dB -> -13.9 dB
+  [ OK ] DELAY      tempo 140 BPM: echo L at 430.9 ms, ping-pong R at 858.7 ms (expected 428.6 / 857.1)
+  [ OK ] REVERB     tail 200-700 ms after the sound: -300 dB -> -31.0 dB
+  [ OK ] REVERB     Room  algorithm produces a tail (-25.7 dB)
+  [ OK ] REVERB     Plate algorithm produces a tail (-25.1 dB)
+  [ OK ] MIDI       notes E4 + B4 sent to the plugin: 470 Hz voice -> 493.9 Hz (B4)
+
+== 2. UZI PRESETS (loaded through the host's program list) ==
+  [ OK ] Uzi Melodic      0 values applied, 0 wrong | output peak 1.07 | key C# minor kept
+  [ OK ] Uzi Dreamy      30 values applied, 0 wrong | output peak 0.48 | key C# minor kept
+  [ OK ] Uzi Hyperpop    34 values applied, 0 wrong | output peak 0.62 | key C# minor kept
+  [ OK ] Uzi Futuristic  31 values applied, 0 wrong | output peak 0.64 | key C# minor kept
+  [ OK ] Uzi Ad-Libs     23 values applied, 0 wrong | output peak 0.43 | key C# minor kept
+  [ OK ] Hyperpop        31 values applied, 0 wrong | output peak 0.66 | key C# minor kept
+  [ OK ] Dreamy Vocals   27 values applied, 0 wrong | output peak 0.58 | key C# minor kept
+  [ OK ] Hard Autotune   11 values applied, 0 wrong | output peak 0.45 | key C# minor kept
+  [ OK ] Space Vocals    21 values applied, 0 wrong | output peak 0.65 | key C# minor kept
+  [ OK ] Bright Rap      31 values applied, 0 wrong | output peak 0.58 | key C# minor kept
+  [ OK ] Natural Tune    23 values applied, 0 wrong | output peak 0.40 | key C# minor kept
+  [ OK ] the 5 Uzi presets produce 5 clearly different sounds (10 / 10 pairs differ)
+
+== 3. PARAMETERS ARE SAVED AND RESTORED (VST3 project state) ==
+  [ OK ] second instance created (as when REAPER reopens the project)
+  [ OK ] 76 parameters randomised, state 4645 bytes, restored in a new instance: 0 differences
+  [ OK ] each of the 76 parameters changed then restored on the same instance: 0 not restored
+  [ OK ] restored instance sounds identical (difference -71.3 dB)
+
+== 4. LATENCY (Studio for mixing, Live for recording) ==
+  [ OK ] reported to the host: STUDIO 1441 samples (30.0 ms)  ->  LIVE 143 samples (3.0 ms)
+  [ OK ] measured with the full Uzi Melodic chain: STUDIO 30.1 ms, LIVE 3.00 ms
+  [ OK ] LIVE mode still tunes: 452 Hz -> 439.73 Hz
+  [ OK ] back to STUDIO: host latency updated to 1441 samples
+
+== 5. PERFORMANCE AND INTERFACE ==
+  [ OK ] CPU: full Uzi Melodic chain = 7.9 % of one core (48 kHz, 512 samples, test signal included)
+  [ OK ] VST3 editor opens (1280x800)
+     screenshot ui_uzi_melodic.png
+     screenshot ui_uzi_hyperpop.png
+
+RESULT: 40 passed, 0 failed

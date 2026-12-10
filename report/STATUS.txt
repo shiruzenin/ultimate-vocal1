@@ -1,0 +1,10 @@
+ALL CHECKS PASSED
+run: https://github.com/shiruzenin/ultimate-vocal1/actions/runs/48665831539
+commit: 630e8e3cebf37aa4fb67a71ba69e3ac273edbf9b
+
+build                        success
+configure                    success
+dsp_tests                    success
+pluginval                    success
+samplerate_tests             success
+windows_vst3_verification    success

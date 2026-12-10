@@ -1,0 +1,151 @@
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  Checking File Globs
+  1>Checking Build System
+  Building VST3 manifest helper for UltimateVocal
+  Generating UltimateVocal_artefacts/JuceLibraryCode/UltimateVocal_resources.rc
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  UltimateVocal_rc_lib.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_rc_lib.dir\Release\UltimateVocal_rc_lib.lib
+  -- The CXX compiler identification is MSVC 19.52.37029.0
+  -- Detecting CXX compiler ABI info
+  -- Detecting CXX compiler ABI info - done
+  -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+  -- Detecting CXX compile features
+  -- Detecting CXX compile features - done
+  -- Configuring done (1.6s)
+  -- Generating done (0.0s)
+  -- Build files have been written to: D:/a/ultimate-vocal1/ultimate-vocal1/build/vst3_helpers/UltimateVocal
+  MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+  
+    1>Checking Build System
+    Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
+    juce_VST3ManifestHelper.cpp
+    vst3_helper.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\vst3_helpers\UltimateVocal\vst3_helper.exe
+    Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  PluginProcessor.cpp
+  PluginEditor.cpp
+  Parameters.cpp
+  Presets.cpp
+  EqGraph.cpp
+  juce_audio_processors.cpp
+  juce_gui_extra.cpp
+  juce_gui_basics.cpp
+D:\a\ultimate-vocal1\ultimate-vocal1\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basics.cpp(61): warning : This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal.vcxproj]
+  juce_gui_basics_2.cpp
+  juce_gui_basics_3.cpp
+  juce_gui_basics_4.cpp
+  juce_gui_basics_5.cpp
+  juce_graphics.cpp
+  juce_graphics_Harfbuzz.cpp
+  juce_events.cpp
+  juce_core.cpp
+  juce_core_CompilationTime.cpp
+  juce_data_structures.cpp
+  juce_audio_processors_headless.cpp
+  juce_audio_processors_headless_ara.cpp
+  juce_audio_processors_headless_lv2_libs.cpp
+  juce_audio_basics.cpp
+  juce_audio_utils.cpp
+  juce_audio_formats.cpp
+  juce_audio_devices.cpp
+  juce_dsp.cpp
+  juce_graphics_Sheenbidi.c
+  UltimateVocal.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_artefacts\Release\Ultimate Vocal_SharedCode.lib
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  juce_audio_plugin_client_AAX.cpp
+  juce_audio_plugin_client_AAX_utils.cpp
+  juce_audio_plugin_client_ARA.cpp
+  juce_audio_plugin_client_LV2.cpp
+  juce_audio_plugin_client_Standalone.cpp
+  juce_audio_plugin_client_Unity.cpp
+  juce_audio_plugin_client_VST2.cpp
+  juce_audio_plugin_client_VST3.cpp
+     Creating library D:/a/ultimate-vocal1/ultimate-vocal1/build/UltimateVocal_artefacts/Release/VST3/Ultimate Vocal.lib and object D:/a/ultimate-vocal1/ultimate-vocal1/build/UltimateVocal_artefacts/Release/VST3/Ultimate Vocal.exp
+  Generating code
+  Finished generating code
+  UltimateVocal_VST3.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_artefacts\Release\VST3\Ultimate Vocal.vst3\Contents\x86_64-win\Ultimate Vocal.vst3
+  removing moduleinfo.json
+  creating D:/a/ultimate-vocal1/ultimate-vocal1/build/UltimateVocal_artefacts/Release/VST3/Ultimate Vocal.vst3/Contents/Resources/moduleinfo.json
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  Checking File Globs
+  UltimateVocal_rc_lib.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_rc_lib.dir\Release\UltimateVocal_rc_lib.lib
+  UltimateVocal.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_artefacts\Release\Ultimate Vocal_SharedCode.lib
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  juce_audio_plugin_client_AAX.cpp
+  juce_audio_plugin_client_AAX_utils.cpp
+  juce_audio_plugin_client_ARA.cpp
+  juce_audio_plugin_client_LV2.cpp
+  juce_audio_plugin_client_Standalone.cpp
+  juce_audio_plugin_client_Unity.cpp
+  juce_audio_plugin_client_VST2.cpp
+  juce_audio_plugin_client_VST3.cpp
+  Generating code
+  Finished generating code
+  UltimateVocal_Standalone.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_artefacts\Release\Standalone\Ultimate Vocal.exe
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  Checking File Globs
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  dsp_tests.cpp
+  uv_dsp_tests.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\Release\uv_dsp_tests.exe
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  Checking File Globs
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  samplerate_tests.cpp
+  uv_samplerate_tests.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\Release\uv_samplerate_tests.exe
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  Checking File Globs
+  UltimateVocal_rc_lib.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_rc_lib.dir\Release\UltimateVocal_rc_lib.lib
+  Generating uv_host_test_artefacts/JuceLibraryCode/uv_host_test_resources.rc
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  uv_host_test_rc_lib.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\uv_host_test_rc_lib.dir\Release\uv_host_test_rc_lib.lib
+  Building VST3 manifest helper for UltimateVocal
+  -- Configuring done (0.0s)
+  -- Generating done (0.0s)
+  -- Build files have been written to: D:/a/ultimate-vocal1/ultimate-vocal1/build/vst3_helpers/UltimateVocal
+  MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+  
+    1>Checking Build System
+    Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
+    vst3_helper.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\vst3_helpers\UltimateVocal\vst3_helper.exe
+    Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
+  UltimateVocal.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_artefacts\Release\Ultimate Vocal_SharedCode.lib
+  UltimateVocal_VST3.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\UltimateVocal_artefacts\Release\VST3\Ultimate Vocal.vst3\Contents\x86_64-win\Ultimate Vocal.vst3
+  removing moduleinfo.json
+  creating D:/a/ultimate-vocal1/ultimate-vocal1/build/UltimateVocal_artefacts/Release/VST3/Ultimate Vocal.vst3/Contents/Resources/moduleinfo.json
+  Building Custom Rule D:/a/ultimate-vocal1/ultimate-vocal1/CMakeLists.txt
+  host_test.cpp
+  PluginProcessor.cpp
+  PluginEditor.cpp
+  Parameters.cpp
+  Presets.cpp
+  EqGraph.cpp
+  juce_audio_utils.cpp
+  juce_audio_processors.cpp
+  juce_gui_extra.cpp
+  juce_gui_basics.cpp
+  juce_gui_basics_2.cpp
+D:\a\ultimate-vocal1\ultimate-vocal1\build\_deps\juce-src\modules\juce_gui_basics\juce_gui_basics.cpp(61): warning : This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored [D:\a\ultimate-vocal1\ultimate-vocal1\build\uv_host_test.vcxproj]
+  juce_gui_basics_3.cpp
+  juce_gui_basics_4.cpp
+  juce_gui_basics_5.cpp
+  juce_graphics.cpp
+  juce_graphics_Harfbuzz.cpp
+  juce_events.cpp
+  juce_core.cpp
+  juce_core_CompilationTime.cpp
+  juce_data_structures.cpp
+  juce_audio_processors_headless.cpp
+  juce_audio_processors_headless_ara.cpp
+  juce_audio_processors_headless_lv2_libs.cpp
+  juce_audio_basics.cpp
+  juce_audio_formats.cpp
+  juce_audio_devices.cpp
+  juce_dsp.cpp
+  juce_graphics_Sheenbidi.c
+  uv_host_test.vcxproj -> D:\a\ultimate-vocal1\ultimate-vocal1\build\uv_host_test_artefacts\Release\uv_host_test.exe

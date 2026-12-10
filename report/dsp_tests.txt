@@ -1,0 +1,83 @@
+ULTIMATE VOCAL - Melodic Edition : DSP test suite
+
+== PARAMETRIC EQ (8 bands + cuts) ==
+         60 Hz  measured -21.11 dB  model -21.11 dB
+        100 Hz  measured  -6.66 dB  model  -6.66 dB
+        320 Hz  measured  -3.71 dB  model  -3.71 dB
+       1000 Hz  measured  +0.39 dB  model  +0.39 dB
+       2500 Hz  measured  +4.41 dB  model  +4.41 dB
+       5000 Hz  measured  +2.79 dB  model  +2.79 dB
+      15000 Hz  measured  +6.52 dB  model  +6.52 dB
+  [ OK ] EQ response matches the analytic curve (worst error 0.000 dB)
+  [ OK ] High cut 6 kHz / 48 dB-oct attenuates 12 kHz by -56.5 dB
+
+== COMPRESSOR ==
+  [ OK ] -6 dBFS in, thr -20, ratio 4:1 -> -16.50 dBFS (expected -16.5)
+  [ OK ] gain-reduction meter reads 10.48 dB (expected 10.5)
+  [ OK ] signal under threshold passes untouched (0.000 dB change)
+
+== DE-ESSER ==
+  [ OK ] sibilant burst reduced by -9.3 dB at intensity 70%
+  [ OK ] voice without sibilance unchanged (-0.000 dB)
+
+== SATURATION (2x oversampled) ==
+  [ OK ] wet path latency = 23 samples (reported 23)
+  [ OK ] dry path delayed by the same latency (no comb filtering on Mix)
+  [ OK ] Drive raises harmonics: THD -38.8 dB -> -13.7 dB
+  [ OK ] Warm character adds even harmonics (H2 -15.4 dB vs -133.9 dB neutral)
+  [ OK ] Bright character excites the highs (3 kHz THD -15.6 vs -21.1 dB)
+
+== REVERB (Room / Hall / Plate) ==
+  [ OK ] Room: decay set 0.80 s, measured RT60 0.79 s
+  [ OK ] Room: wide stereo tail (L/R correlation -0.12)
+  [ OK ] Hall: decay set 2.50 s, measured RT60 2.07 s
+  [ OK ] Hall: wide stereo tail (L/R correlation -0.02)
+  [ OK ] Plate: decay set 1.80 s, measured RT60 1.81 s
+  [ OK ] Plate: wide stereo tail (L/R correlation 0.00)
+  [ OK ] 15 s decay, 40 s render: stable (peak 1.90)
+
+== DELAY (tempo sync, ping-pong) ==
+  [ OK ] 1/4 @ 140 BPM: 1st echo LEFT at 428.6 ms (expected 428.6 ms)
+  [ OK ] ping-pong: 2nd echo RIGHT at 857.2 ms
+  [ OK ] feedback 50% -> repeat level ratio 0.36
+  [ OK ] ducking lowers echoes under the voice by 15.0 dB
+
+== STEREO DOUBLER ==
+  [ OK ] mono voice becomes wide (side/mid = -12.2 dB)
+  [ OK ] Width 0 = mono doubles (max L-R 0.00e+00)
+
+== PITCH CORRECTION (YIN + PSOLA) ==
+     latency 1418 samples = 29.5 ms @48k
+  [ OK ] 452 Hz (A +47c) -> 440.02 Hz (+0.1 cents from A4)  [input 452.0 Hz]
+  [ OK ] default Uzi settings: static +47c error fully removed (+0.06 c)
+  [ OK ] 480 Hz in A minor pentatonic -> 523.3 Hz (MIDI 72.00, a scale note)
+  [ OK ] +/-35c vibrato: input deviation 23.8 c RMS -> output 0.1 c RMS (hard tune)
+  [ OK ] natural character keeps vibrato (21.4 c RMS)
+  [ OK ] portamento -> stair-step: 154 / 156 frames sit on C-major notes
+  [ OK ] Transpose +12: 196 Hz -> 392.0 Hz (0.0 c from 392)
+  [ OK ] formants preserved on +12 st: envelope error 0.0 dB vs 4.3 dB for a chipmunk shift
+  [ OK ] Formant +6 st moves the envelope up x1.41 (error 2.6 dB shifted vs 5.7 dB unshifted)
+  [ OK ] noise passes through intact (correlation 1.000 with the delayed input)
+  [ OK ] MIDI target (E,B held): 470 Hz -> 493.9 Hz (B4 = 493.9)
+  [ OK ] bypassed pitch keeps the reported latency (1418 samples)
+  [ OK ] note onset after a gap arrives 0.0 ms from the expected (latency-compensated) time
+
+== PITCH LIVE MODE (low latency for recording) ==
+     live latency 120 samples = 2.50 ms (studio 29.5 ms)
+  [ OK ] live mode reports 2.50 ms of latency
+  [ OK ] live: 452 Hz -> 439.94 Hz (-0.2 c)
+  [ OK ] live: you hear your note 2.50 ms after you sing it
+  [ OK ] live: +/-35c vibrato flattened to 8.4 c RMS
+  [ OK ] live: transpose +7 st 220 Hz -> 329.6 Hz
+  [ OK ] live: largest sample step 0.0402 vs 0.0411 in the dry voice (no clicks)
+  [ OK ] 8 Studio/Live switches while singing: max step 0.041 (crossfaded)
+
+== FULL CHAIN ==
+     total latency 1441 samples (30.0 ms)
+  [ OK ] Uzi Melodic chain renders cleanly (peak 0.43)
+  [ OK ] CPU: all 8 modules on = 5.81 % of one core in real time (48 kHz stereo)
+  [ OK ] 60 random module toggles + parameter jumps: max sample step 0.088 (avg 0.0032) -> no clicks
+  [ OK ] all modules off: impulse comes out exactly at the reported latency (1441)
+  [ OK ] fuzz: 20 000 blocks of random settings, no NaN/Inf (peak 18.4)
+
+RESULT: 50 passed, 0 failed
